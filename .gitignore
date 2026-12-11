@@ -1,0 +1,16 @@
+brand/
+reference/
+dist/
+node_modules/
+.env
+.env.*
+.internal/
+
+.env
+.env.*
+.dev.vars
+.wrangler
+node_modules
+dist
+*.pem
+*keypair*.json

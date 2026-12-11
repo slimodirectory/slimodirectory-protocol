@@ -1,0 +1,91 @@
+/*
+ * THE ONLY FILE WITH COLOUR LITERALS.
+ * Provenance: every hex below was sampled by scripts/assets.mjs from the Slimo logo
+ * (brand/LOGO SLIMODIRECTORY PNG.png, 2000x2000 opaque master), not taken from any other site.
+ *   --c-bg      #111111  modal backdrop pixel of the logo master (94.5% of its area)
+ *   --c-ink     #fcfcfc  mean of near-white pixels, the S body (≈6% of area)
+ *   --c-green   #05e8ba  upper-dot gradient, top-right end (mean of the extreme 4%)
+ *   --c-cyan    #07a8df  upper-dot gradient, middle
+ *   --c-violet  #4d33f9  upper-dot gradient, bottom-left end
+ * Every other colour is a color-mix() of these five. Dimensions follow the layout study of the
+ * reference (structure only): 4/6/8 radii, 48 row, 44 control, 64 nav, 1200 content.
+ */
+:root {
+  color-scheme: dark;
+  --c-bg: #111111;
+  --c-ink: #fcfcfc;
+  --c-green: #05e8ba;
+  --c-cyan: #07a8df;
+  --c-violet: #4d33f9;
+
+  --bg: var(--c-bg);
+  --bg-subtle: color-mix(in srgb, var(--c-bg) 94%, var(--c-ink));
+  --fill: color-mix(in srgb, var(--c-bg) 90%, var(--c-ink));
+  --fill-hover: color-mix(in srgb, var(--c-bg) 85%, var(--c-ink));
+  --fill-active: color-mix(in srgb, var(--c-bg) 78%, var(--c-ink));
+  --line: color-mix(in srgb, var(--c-bg) 82%, var(--c-ink));
+  --line-strong: color-mix(in srgb, var(--c-bg) 72%, var(--c-ink));
+  --text: var(--c-ink);
+  --text-subtle: color-mix(in srgb, var(--c-ink) 66%, var(--c-bg));
+  --text-faint: color-mix(in srgb, var(--c-ink) 48%, var(--c-bg));
+  --on-accent: var(--c-bg);
+
+  --accent: var(--c-cyan);
+  --accent-hover: color-mix(in srgb, var(--c-cyan) 82%, var(--c-ink));
+  --accent-soft: color-mix(in srgb, var(--c-cyan) 14%, var(--c-bg));
+  --up: var(--c-green);
+  --down: color-mix(in srgb, var(--c-violet) 55%, var(--c-ink));
+  --ca-bg: color-mix(in srgb, var(--c-violet) 34%, var(--c-bg));
+  --veil: color-mix(in srgb, var(--c-bg) 70%, transparent);
+  --glow-a: color-mix(in srgb, var(--c-violet) 42%, transparent);
+  --glow-b: color-mix(in srgb, var(--c-cyan) 30%, transparent);
+  --glow-c: color-mix(in srgb, var(--c-green) 20%, transparent);
+  --spot: color-mix(in srgb, var(--c-cyan) 16%, transparent);
+  --seal: linear-gradient(90deg, var(--c-violet) 0%, var(--c-cyan) 55%, var(--c-green) 100%);
+
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: Geist, Arial, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --text-13: 13px; --text-14: 14px; --text-16: 16px; --text-18: 18px;
+  --text-display: clamp(36px, 2.4vw + 22px, 60px);
+  --lh-13: 18px; --lh-14: 20px; --lh-16: 24px; --lh-18: 28px;
+  --track-display: -0.012em; /* reference uses -0.035em for Newsreader; Instrument Serif is narrower and collides at that setting */
+
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 20px;
+  --space-6: 24px; --space-8: 32px; --space-10: 40px; --space-12: 48px; --space-16: 64px; --space-20: 80px;
+  --radius-key: 4px; --radius-control: 6px; --radius-panel: 8px;
+  --hair: 1px; --ring: 2px; --icon: 16px;
+  --size-control: 44px; --size-row: 48px; --size-search: 56px; --size-nav: 64px;
+  --size-search-w: 640px; --size-content: 1200px; --size-measure: 880px; --size-code-w: 560px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --fast: 150ms; --base: 200ms;
+  --shadow-float: 0 1px 2px var(--veil), 0 8px 24px var(--veil);
+}
+
+/* Light theme: the same five logo colours with the roles swapped. No new literals. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: var(--c-ink);
+  --bg-subtle: color-mix(in srgb, var(--c-ink) 96%, var(--c-bg));
+  --fill: color-mix(in srgb, var(--c-ink) 93%, var(--c-bg));
+  --fill-hover: color-mix(in srgb, var(--c-ink) 88%, var(--c-bg));
+  --fill-active: color-mix(in srgb, var(--c-ink) 82%, var(--c-bg));
+  --line: color-mix(in srgb, var(--c-ink) 86%, var(--c-bg));
+  --line-strong: color-mix(in srgb, var(--c-ink) 74%, var(--c-bg));
+  --text: var(--c-bg);
+  --text-subtle: color-mix(in srgb, var(--c-bg) 72%, var(--c-ink));
+  --text-faint: color-mix(in srgb, var(--c-bg) 52%, var(--c-ink));
+  --on-accent: var(--c-ink);
+  --accent: var(--c-violet);
+  --accent-hover: color-mix(in srgb, var(--c-violet) 82%, var(--c-bg));
+  --accent-soft: color-mix(in srgb, var(--c-violet) 9%, var(--c-ink));
+  --up: color-mix(in srgb, var(--c-green) 50%, var(--c-bg));
+  --down: color-mix(in srgb, var(--c-violet) 85%, var(--c-bg));
+  --ca-bg: color-mix(in srgb, var(--c-violet) 16%, var(--c-ink));
+  --veil: color-mix(in srgb, var(--c-ink) 72%, transparent);
+  --glow-a: color-mix(in srgb, var(--c-violet) 16%, transparent);
+  --glow-b: color-mix(in srgb, var(--c-cyan) 18%, transparent);
+  --glow-c: color-mix(in srgb, var(--c-green) 14%, transparent);
+  --spot: color-mix(in srgb, var(--c-violet) 10%, transparent);
+  --shadow-float: 0 1px 2px color-mix(in srgb, var(--c-bg) 8%, transparent), 0 8px 24px color-mix(in srgb, var(--c-bg) 8%, transparent);
+}

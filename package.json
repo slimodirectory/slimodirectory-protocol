@@ -1,0 +1,23 @@
+{
+  "name": "slimo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Slimo directory: a live Solana market board.",
+  "scripts": {
+    "assets": "node scripts/assets.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/api.test.mjs && node scripts/test.mjs",
+    "audit": "node scripts/audit.mjs"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@fontsource/geist": "^5.3.1",
+    "@fontsource/geist-mono": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
+    "@primer/octicons": "^19.43.0",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.65.2",
+    "sharp": "^0.35.6"
+  }
+}

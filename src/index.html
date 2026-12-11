@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Slimo · One board for the busiest Solana tokens</title>
+<meta name="description" content="Slimo keeps the most boosted Solana tokens on one page, with price, volume and liquidity refreshed every minute.">
+<meta name="theme-color" content="{{BG}}">
+<meta property="og:title" content="Slimo">
+<meta property="og:description" content="One page, ten rows, live Solana market figures.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<script>
+(function(){var d=document.documentElement;d.className='js';var ok=function(v){return v==='dark'||v==='light'};
+var t=new URLSearchParams(location.search).get('theme');if(!ok(t)){try{t=localStorage.getItem('theme')}catch(e){}}
+if(!ok(t))t='dark';d.dataset.theme=t;})();
+</script>
+<!--CSS-->
+</head>
+<body data-phase="loading">
+<div class="progress" id="progress" aria-hidden="true"><i></i></div>
+<!--CA_SLOT-->
+<a class="skip" href="#board">Jump to the board</a>
+
+<header class="band" id="top">
+  <div class="mesh" aria-hidden="true">
+    <i class="blob b-a" data-depth="0.035"></i>
+    <i class="blob b-b" data-depth="0.055"></i>
+    <i class="blob b-c" data-depth="0.08"></i>
+    <img class="hero-logo" data-depth="0.05" src="img/slimo-logo-480.png" width="480" height="480" alt="" decoding="async">
+  </div>
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="#top" aria-label="Slimo home"><img class="mark" src="img/slimo-mark-64.png" width="32" height="32" alt="Slimo logo"><span class="brand-t">Slimo</span></a>
+    <span class="nav-gap"></span>
+    <a class="nav-link nav-jump" href="#board">Board</a>
+    <a class="nav-link nav-jump" href="#how">How it works</a>
+    <a class="nav-link nav-jump" href="#records">Records</a>
+    <a class="nav-link nav-api" href="/v1" target="_blank" rel="noopener">API<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+    <button class="theme" type="button" id="theme" aria-label="Dark theme" aria-pressed="true"><svg class="ic theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="ic theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+    <!--SOCIAL-->
+  </nav>
+  <div class="hero">
+    <p class="status-pill" id="status-pill" data-state="loading" role="status"><i class="dot" aria-hidden="true"></i><span id="status-text">Connecting to the feed</span></p>
+    <h1 class="headline" id="headline">Solana’s market, lined up and moving.</h1>
+    <p class="lede" data-reveal>Slimo collects Solana’s most boosted tokens from public feeds and keeps them together in one view. Price, volume and liquidity are re-read once per minute as long as you keep Slimo open.</p>
+    <div class="hero-cta" data-reveal>
+      <a class="btn" href="#board">See the board</a>
+      <a class="btn btn-ghost" href="#how">How it works</a>
+    </div>
+  </div>
+  <div class="ticker" id="ticker" aria-label="Scrolling ticker of boosted tokens">
+    <div class="ticker-track" id="ticker-track"><span class="tick tick-sk"></span><span class="tick tick-sk"></span><span class="tick tick-sk"></span><span class="tick tick-sk"></span><span class="tick tick-sk"></span></div>
+  </div>
+  <div class="band-rule" aria-hidden="true"></div>
+</header>
+
+<div class="search-wrap" id="search-wrap">
+  <div class="search">
+    <svg class="ic search-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+    <label class="sr" for="q">Filter the board</label>
+    <input id="q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Filter the board by symbol, name or address" disabled>
+    <span class="search-hint" id="search-hint" aria-hidden="true"><kbd>/</kbd></span>
+  </div>
+  <p class="sr" id="search-count" aria-live="polite"></p>
+  <div class="gate" id="gate" hidden role="status"></div>
+  <div class="search-empty" id="search-empty" hidden>
+    <p>Nothing on the board matches <b id="search-term"></b>.</p>
+    <button class="btn-text" type="button" id="search-clear">Clear filter</button>
+  </div>
+</div>
+
+<main class="main" id="main">
+  <section class="sec" id="board" aria-labelledby="board-h">
+    <div class="sec-head" data-reveal>
+      <h2 class="sec-h" id="board-h">Market board</h2>
+      <p class="sec-p">Ten rows. Row one is reserved for Slimo’s own token; rows two to ten follow whichever tokens carry the biggest boosts right now.</p>
+    </div>
+    <div class="group" data-reveal>
+      <div class="group-head board-head" aria-hidden="true">
+        <span class="h-rank">#</span><span class="h-token">Token</span><span class="h-num">Price</span><span class="h-num">24h</span><span class="h-num">Volume</span><span class="h-num">Liquidity</span>
+      </div>
+      <ul class="table board" id="board-rows" aria-live="off">
+        <li class="mrow-sk"><span class="sk sk-tile"></span><span class="sk sk-name"></span><span class="sk sk-num"></span></li>
+        <li class="mrow-sk"><span class="sk sk-tile"></span><span class="sk sk-name"></span><span class="sk sk-num"></span></li>
+        <li class="mrow-sk"><span class="sk sk-tile"></span><span class="sk sk-name"></span><span class="sk sk-num"></span></li>
+        <li class="mrow-sk"><span class="sk sk-tile"></span><span class="sk sk-name"></span><span class="sk sk-num"></span></li>
+        <li class="mrow-sk"><span class="sk sk-tile"></span><span class="sk sk-name"></span><span class="sk sk-num"></span></li>
+        <li class="mrow-sk"><span class="sk sk-tile"></span><span class="sk sk-name"></span><span class="sk sk-num"></span></li>
+        <li class="mrow-sk"><span class="sk sk-tile"></span><span class="sk sk-name"></span><span class="sk sk-num"></span></li>
+        <li class="mrow-sk"><span class="sk sk-tile"></span><span class="sk sk-name"></span><span class="sk sk-num"></span></li>
+        <li class="mrow-sk"><span class="sk sk-tile"></span><span class="sk sk-name"></span><span class="sk sk-num"></span></li>
+        <li class="mrow-sk"><span class="sk sk-tile"></span><span class="sk sk-name"></span><span class="sk sk-num"></span></li>
+      </ul>
+      <div class="board-foot"><p class="board-note" id="board-note" hidden></p><button class="btn btn-sm" type="button" id="retry" hidden>Retry now</button></div>
+    </div>
+  </section>
+
+  <section class="sec api" id="how" aria-labelledby="how-h">
+    <div class="api-text" data-reveal>
+      <h2 class="sec-h" id="how-h">How Slimo works</h2>
+      <p class="sec-p">No sign-up, no key. Your browser talks straight to public market feeds, and that board is also served as plain JSON at /v1/tokens.</p>
+      <div class="cmd"><code class="cmd-text"><span aria-hidden="true">$ </span><span id="cmd-text">curl -s https://api.dexscreener.com/token-boosts/top/v1</span></code><button class="btn" type="button" id="cmd-btn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy</span><span class="sr"> request line</span></button></div>
+      <p class="cmd-pin" id="cmd-pin"><span class="sk sk-pin"></span></p>
+      <ol class="uses">
+        <li><div><h3>Pick the busiest tokens</h3><p>Slimo asks for the boost ranking, sets aside every other chain, then sorts whatever is left by boost total.</p></div></li>
+        <li><div><h3>Look up each pair</h3><p>Each token gets its busiest trading pair, judged by 24 hour volume, and price, change, volume and liquidity are read from that pair.</p></div></li>
+        <li><div><h3>Stay current without noise</h3><p>Numbers refresh every 60 seconds, rest while the page is out of view, and keep their previous good values whenever a feed stumbles.</p></div></li>
+      </ol>
+    </div>
+    <div class="code" data-reveal aria-labelledby="ex-req">
+      <div class="code-head">
+        <p class="code-req mono" id="ex-req"><span>GET</span> /v1/tokens</p>
+        <button class="btn-code" type="button" id="ex-copy" aria-label="Copy request line" disabled>
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          <span class="wide">Copy request</span>
+        </button>
+      </div>
+      <pre class="code-body" id="ex-body" tabindex="0" aria-label="Live response from the Slimo API, first token only"><span class="sk sk-code sk-c1"></span><span class="sk sk-code sk-c3"></span><span class="sk sk-code sk-c4"></span><span class="sk sk-code sk-c2"></span><span class="sk sk-code sk-c3"></span><span class="sk sk-code sk-c5"></span><span class="sk sk-code sk-c1"></span></pre>
+      <div class="code-foot"><p id="ex-note">Waiting for data</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="sources" aria-labelledby="src-h">
+    <div class="sec-head" data-reveal>
+      <h2 class="sec-h" id="src-h">Where the numbers come from</h2>
+      <p class="sec-p">Two public sources feed the board. Whatever they report is displayed exactly as received, so it can be wrong or lag behind.</p>
+    </div>
+    <ul class="table eps" data-reveal>
+      <li><div class="row src"><span class="c-name mono">Boost list</span><span class="c-what">Ranks Solana tokens by how hard each one is being promoted.</span><span class="c-state"><span class="pill" data-state="stated">In use</span></span></div></li>
+      <li><div class="row src"><span class="c-name mono">Pair lookup</span><span class="c-what">Supplies price, 24 hour change, 24 hour volume and liquidity for each token.</span><span class="c-state"><span class="pill" data-state="stated">In use</span></span></div></li>
+      <li><div class="row src"><span class="c-name mono">Slimo API</span><span class="c-what">Read-only JSON with the board, the contract record and a short index, open to any origin.</span><span class="c-state"><span class="pill" data-state="stated">In use</span></span></div></li>
+      <li><div class="row src"><span class="c-name mono">Launchpad profile</span><span class="c-what">Adds Slimo’s own token artwork once the contract is stated. Skipped quietly if it is unavailable.</span><span class="c-state"><span class="pill" data-state="absent">Optional</span></span></div></li>
+    </ul>
+  </section>
+
+  <section class="sec" id="records" aria-labelledby="rec-h">
+    <div class="sec-head" data-reveal>
+      <h2 class="sec-h" id="rec-h">Records</h2>
+      <p class="sec-p">Slimo shows an address or a link only once it is written into its register. Until then the control stays inert.</p>
+    </div>
+    <div class="group" data-reveal>
+      <div class="group-head rec-head" aria-hidden="true"><span>Record</span><span>About</span><span>State</span><span>Value</span></div>
+      <!--RECORDS-->
+    </div>
+    <div class="group" data-reveal>
+      <div class="group-head rec-head" aria-hidden="true"><span>Planned</span><span>About</span><span>State</span><span></span></div>
+      <ul class="table">
+        <li><div class="row rec"><span class="c-name">Watchlist</span><span class="c-what">Pin tokens and keep them at the top of your own board.</span><span class="c-state"><span class="pill" data-state="soon">Soon</span></span><span class="c-val"><button class="btn btn-sm" type="button" disabled aria-disabled="true">Pin</button></span></div></li>
+        <li><div class="row rec"><span class="c-name">Wallet</span><span class="c-what">Link a Solana wallet to see your own holdings next to the board.</span><span class="c-state"><span class="pill" data-state="soon">Soon</span></span><span class="c-val"><button class="btn btn-sm" type="button" disabled aria-disabled="true">Connect</button></span></div></li>
+        <li><div class="row rec"><span class="c-name">Alerts</span><span class="c-what">Get a nudge as soon as a token you follow crosses a level you set.</span><span class="c-state"><span class="pill" data-state="soon">Soon</span></span><span class="c-val"><button class="btn btn-sm" type="button" disabled aria-disabled="true">Set alert</button></span></div></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p class="status-line" id="status-line" data-state="loading"><span class="status-mark" aria-hidden="true"></span><span id="status-foot">Feed: connecting</span></p>
+  <p>Slimo is a community directory. It does not trade, advise or hold funds.</p>
+  <p>Market figures come from public feeds, and nothing here is financial advice. Check any address yourself before you act on it.</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<!--JS-->
+</body>
+</html>
